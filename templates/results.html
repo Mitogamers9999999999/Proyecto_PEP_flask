@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Resultados financieros</h5>
+        <p><strong>Inversión inicial:</strong> {{ investment }}</p>
+        <p><strong>VAN:</strong> {{ results.van | round(2) if results.van is not none else 'N/A' }} — <em>{{ results.van_class }}</em></p>
+        <p>{{ results.van_expl }}</p>
+
+        <p><strong>TIR:</strong>
+          {% if results.tir is not none %}
+            {{ (results.tir*100)|round(2) }}%
+          {% else %}
+            N/A
+          {% endif %}
+           — <em>{{ results.tir_class }}</em>
+        </p>
+        <p>{{ results.tir_expl }}</p>
+
+        <p><strong>BC:</strong>
+          {% if results.bc is not none %}
+            {{ results.bc | round(3) }}
+          {% else %}
+            N/A
+          {% endif %}
+          — <em>{{ results.bc_class }}</em>
+        </p>
+        <p>{{ results.bc_expl }}</p>
+
+        <p><strong>IR (Índice de Rentabilidad):</strong>
+          {% if results.ir is not none %}
+             {{ results.ir | round(3) }} —
+             {% if results.ir > 0 %} Rentable {% else %} No rentable {% endif %}
+          {% else %}
+            N/A
+          {% endif %}
+        </p>
+
+        <p><strong>PRI (Periodo de Recuperación de la Inversión, días):</strong>
+          {% if results.pri is not none %}
+            {{ results.pri }}
+          {% else %}
+            No se recupera en el periodo analizado
+          {% endif %}
+        </p>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6>Tabla resumen diario</h6>
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Ingresos</th>
+              <th>Egresos</th>
+              <th>Flujo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in range(results.flujos | length) %}
+            <tr>
+              <td>{{ i+1 }}</td>
+              <td>{{ results.ingresos[i] | round(2) }}</td>
+              <td>{{ results.egresos[i] | round(2) }}</td>
+              <td>{{ results.flujos[i] | round(2) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Gráficas</h5>
+        <div id="graph9"></div>
+        <hr>
+        <div id="graph3"></div>
+        <hr>
+        <div id="graph4"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  try {
+      const fig9 = {{ graph9 | tojson | safe }};
+      const fig3 = {{ graph3 | tojson | safe }};
+      const fig4 = {{ graph4 | tojson | safe }};
+      
+      Plotly.newPlot('graph9', fig9.data, fig9.layout);
+      Plotly.newPlot('graph3', fig3.data, fig3.layout);
+      Plotly.newPlot('graph4', fig4.data, fig4.layout);
+  } catch(err) {
+      console.error("ERROR en graficos:", err);
+  }
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title">Configurar proyecto diario</h4>
+    <form method="post" action="{{ url_for('build_table') }}">
+      <div class="row mb-2">
+        <div class="col">
+          <label class="form-label">Precio Chocolate (por unidad)</label>
+          <input type="number" step="0.01" name="price_choco" class="form-control" value="1.5" required>
+        </div>
+        <div class="col">
+          <label class="form-label">Precio Queque (por unidad)</label>
+          <input type="number" step="0.01" name="price_queque" class="form-control" value="2.5" required>
+        </div>
+      </div>
+
+      <div class="row mb-2">
+        <div class="col">
+          <label class="form-label">Inversión inicial</label>
+          <input type="number" step="0.01" name="investment" class="form-control" value="500">
+        </div>
+        <div class="col">
+          <label class="form-label">Número de días del proyecto</label>
+          <input type="number" name="days" class="form-control" value="7" min="1" required>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Generar tabla por días</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

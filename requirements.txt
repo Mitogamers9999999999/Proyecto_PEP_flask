@@ -1,0 +1,8 @@
+
+SQLAlchemy>=1.4     # opcional, para persistencia
+flask
+numpy
+numpy-financial
+pandas
+plotly
+gunicorn
